@@ -11,7 +11,7 @@ import { GSModal } from '/webcomponents/release/esm/io.greenscreens.components.a
 export default class GSAbout extends GSModal {
 
     static #version = '6.0.0.';
-    static #build = '01.02.2023. 15:00:00';
+    static #build = '01.01.2027. 00:00:00';
 
     static {
         customElements.define('gs-admin-dialog-about', GSAbout);

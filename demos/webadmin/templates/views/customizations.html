@@ -1,21 +1,23 @@
-<div class="container-fluid ms-4">
+<div class="container-fluid -vh-100 d-flex flex-column ms-4 pb-4">
 
-    <div class="row -border shadow-sm rounded-3 ms-4 ps-4 py-4 bg-light mb-4">
+    <div class="row -border shadow-sm rounded-3 ms-4 ps-4 py-4 bg-light mb-4 flex-shrink-0">
         <div class="col">
             <h4 class="text-muted user-select-none">Terminal UI Customization</h4>
         </div>
     </div>
 
-    <div class="row border shadow-sm rounded ms-4 bg-light">
-
-        <div class="col-12 border-bottom d-flex justify-content-end p-1">
-            <gs-button action="save" select="false" comment="Save changes" css="text-bg-light"
-                icon="bi bi-check-circle fs-4 fw-bold"></gs-button>
-            <gs-button action="refresh" select="false" comment="Refresh data" css="text-bg-light"
-                icon="bi bi-arrow-repeat fs-4 fw-bold"></gs-button>
+    <div class="row border shadow-sm rounded ms-4 pb-4 bg-light flex-grow-1 overflow-hidden">
+        
+        <div class="col-12 border-bottom d-flex flex-column">
+            <div class="d-flex justify-content-end align-items-center p-1">
+                <gs-button action="save" select="false" comment="Save changes" css="text-bg-light"
+                    icon="bi bi-check-circle fs-4 fw-bold"></gs-button>
+                <gs-button action="refresh" select="false" comment="Refresh data" css="text-bg-light"
+                    icon="bi bi-arrow-repeat fs-4 fw-bold"></gs-button>
+            </div>
         </div>
 
-        <div class="col-12 p-0">
+        <div class="col-12 mt-2 p-0 d-flex flex-column h-100">
 
             <form is="gs-ext-form"  class="flex-fill" novalidate="">
                 <gs-tab flat="true" css-nav="nav-tabs fw-bold" css-pane="d-flex justify-content-center border-t flex-fill p-2">

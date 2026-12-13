@@ -65,3 +65,7 @@ dialog::backdrop {
 .form-select:focus {
     background-color: aliceblue;
 }
+
+.no-scrollbar {
+  scrollbar-width: none;
+}

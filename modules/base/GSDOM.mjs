@@ -12,6 +12,12 @@ import GSData from "./GSData.mjs";
 import GSLog from "./GSLog.mjs";
 import GSUtil from "./GSUtil.mjs";
 
+if (!window.trustedTypes?.defaultPolicy) {
+	window.trustedTypes?.createPolicy('default', {
+	  createHTML: (string) => string 
+	});
+}
+
 /**
  * A generic set of static functions to handle DOM tree and DOM elements
  * @class
@@ -571,6 +577,20 @@ export default class GSDOM {
 	static matches(el, qry) {
 		// return el && qry && typeof el.matches === 'function' && el.matches(qry);
 		return el && typeof el.matches === 'function' && el.matches(qry);
+	}
+
+	/**
+	 * Convert sanitized HTML into desanitized HTML text
+	 * @param {String} val - sanitized html
+	 * @returns {String} - desanitized html
+	 */
+	static toHTML(val = '') {
+		const parserPolicy = trustedTypes?.defaultPolicy;
+		const trustedHtml = parserPolicy?.createHTML(val) || val;
+
+		const parser = new DOMParser();
+		const doc = parser.parseFromString(trustedHtml, 'text/html');
+		return doc.body.textContent;
 	}
 
 	/**

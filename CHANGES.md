@@ -1,5 +1,11 @@
 # [WebComponents](https://webcomponents.greenscreens.ltd/) for [Bootstrap 5.2.0+](https://getbootstrap.com/)
 
+# Release v1.9.22 (19.12.2026.)
+ - Admin Demo - scrollbar ui fix
+ - Admin Demo - table scroll added
+ - Admin Demo - new view component 
+ - GSDOM - added html parser
+
 # Release v1.9.21 (27.10.2026.)
  - GSToast UI fix
  - GSInputExt - reporting fix

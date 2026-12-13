@@ -59,7 +59,7 @@ export default class GSTable extends GSElement {
 
     #selectCSS = 'bg-dark text-light fw-bold';
     #tableCSS = 'table table-hover table-striped user-select-none m-0';
-    #headerCSS = 'user-select-none table-light';
+    #headerCSS = 'sticky-top user-select-none table-light';
     #rowCSS = '';
     #cellCSS = 'col';
 
@@ -366,7 +366,11 @@ export default class GSTable extends GSElement {
         const me = this;
         if (!me.#hasHeaders) return;
         const html = me.querySelector('gs-header').render();
-        const src = `<table class="${me.css}">${html}<tbody is="gs-tbody"></tbody></table><slot name="extra"></slot>`;
+        const src =
+           `<table class="${me.css}">${html}
+                <tbody is="gs-tbody"></tbody>
+            </table>
+            <slot name="extra"></slot>`;
         GSDOM.setHTML(me.self, src);
     }
 

@@ -33,6 +33,7 @@ export default class GSTBody extends HTMLTableSectionElement {
         const me = this;
         GSID.setIf(me);
         GSEvents.attach(me, me, 'click', e => me.#onClick(e));
+        GSEvents.attach(me, me, 'keyup', e => me.#onKeyUp(e));
         GSEvents.attach(me, me, 'contextmenu', e => me.#onMenu(e), false, true);
         me.#table = GSDOM.closest(me, 'GS-TABLE');
     }
@@ -187,16 +188,27 @@ export default class GSTBody extends HTMLTableSectionElement {
 
     }
 
+    #onKeyUp(e) {
+        const me = this;
+        switch(e.key) {
+        case 'Space' :
+            me.#onClick(e);
+            break;
+        case 'Delete' :
+            break;
+        }
+    }
+
     #onClick(e) {
         const me = this;
         const cell = e.target.closest?.('td');
 
-        if (!cell || !me.select) return;
-
-        requestAnimationFrame(() => {
-            const row = cell.closest('tr');
-            if (row) me.#onRowSelect(row, e.shiftKey && me.multiselect, e);
-        });
+        if (cell && me.select) {
+            requestAnimationFrame(() => {
+                const row = cell.closest('tr');
+                if (row) me.#onRowSelect(row, e.shiftKey && me.multiselect, e);
+            });
+        }
 
     }
 
