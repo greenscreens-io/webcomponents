@@ -5,6 +5,7 @@
  - Admin Demo - table scroll added
  - Admin Demo - new view component 
  - GSDOM - added html parser
+ - GSElement - controller handling fix
 
 # Release v1.9.21 (27.10.2026.)
  - GSToast UI fix

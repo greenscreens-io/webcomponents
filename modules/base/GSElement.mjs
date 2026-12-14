@@ -561,7 +561,8 @@ export default class GSElement extends HTMLElement {
     addController(controller) {
         const me = this;
         (me.#controllers ??= new Set()).add(controller);
-        if (me.isConnected && me.self !== null) {
+        //if (me.isConnected && me.self !== null) {
+		if (me.isConnected) {
             controller.hostConnected?.();
         }
     }

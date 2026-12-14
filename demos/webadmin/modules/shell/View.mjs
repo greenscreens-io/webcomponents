@@ -36,9 +36,11 @@ export default class ViewUI extends GSElement {
             <div class="col">
                 <h4 class="text-muted user-select-none">${me.header}</h4>
             </div>
-            <div class="col-2">
+            <div class="col-auto">
+               <div class="d-flex flex-row gap-2">
                 <slot name="header"></slot>
-            </div>            
+                </div>
+            </div>        
         </div>
 
         <div class="row border shadow-sm rounded ms-4 pb-4 bg-light flex-grow-1 overflow-hidden">        

@@ -47,6 +47,9 @@
 .selectable {
 	user-select: all;
 }
+.no-scrollbar {
+  scrollbar-width: none;
+}
 
 @keyframes spin {
   from {

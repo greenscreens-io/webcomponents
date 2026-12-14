@@ -45,10 +45,7 @@ export default class GSContext extends GSElement {
   }
 
   attributeCallback(name = '', oldValue = '', newValue = '') {
-    const me = this;
-
     if (name === 'data') return this.load(newValue);
-
   }
 
   async getTemplate(val = '') {
